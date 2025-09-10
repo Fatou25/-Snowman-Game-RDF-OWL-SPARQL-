@@ -1,0 +1,116 @@
+/* Thème Nuit Glaciale */
+:root {
+  --background-gradient: linear-gradient(to bottom, #0d1b2a, #1b263b);
+  --cell-bg: rgba(255, 255, 255, 0.1);
+  --cell-border: rgba(255, 255, 255, 0.2);
+  --hover-glow: rgba(173, 216, 230, 0.6);
+  --text-color: #dbe8f4;
+  --btn-bg: #30475e;
+  --btn-hover: #3f5c77;
+  --shadow: rgba(255, 255, 255, 0.2);
+  --player-glow: rgba(255, 215, 0, 0.8);
+}
+
+/* Réinitialisation Générale */
+* {
+  margin: 0;
+  padding: 0;
+  color: var(--text-color);
+  border: none;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+html, body {
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  background: var(--background-gradient);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Fond avec un effet de lueur froide */
+body {
+  background: radial-gradient(circle at center, #10203A 10%, #080F1A 90%);
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+/* grille du Jeu */
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+/* Bouton Restart */
+.reset-btn {
+  padding: 12px 24px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, background 0.3s ease-in-out;
+  box-shadow: 0px 4px 10px var(--shadow);
+}
+
+.reset-btn:hover {
+  background: var(--btn-hover);
+  transform: translateY(-3px);
+}
+
+/* Grille du Jeu */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(10, 70px);
+  grid-template-rows: repeat(10, 70px);
+  background: rgba(255, 255, 255, 0.001);
+  border-radius: 5px;
+  box-shadow: 0px 0px 10px var(--shadow);
+}
+
+/* Animation du titre */
+@keyframes glowEffect {
+  from { text-shadow: 0px 0px 10px rgba(173, 216, 230, 0.8); }
+  to { text-shadow: 0px 0px 25px rgba(173, 216, 230, 1); }
+}
+
+.game-title {
+  font-size: 2.5rem;
+  color: #d4eaff;
+  text-shadow: 0px 0px 10px rgba(173, 216, 230, 0.6);
+  animation: glowEffect 2s infinite alternate ease-in-out;
+}
+
+/* Cellules */
+.cell {
+  background: var(--cell-bg);
+  border: 1px solid var(--cell-border);
+  transition: transform 0.1s ease-in-out, box-shadow 0.3s ease-in-out;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cell:hover {
+  transform: scale(1.02);
+  box-shadow: 0px 0px 8px var(--hover-glow);
+}
+
+/* Différentes Tailles de Bonhommes de Neige */
+.player { background-image: url('assets/player.png'); }
+.littleSnowman { background-image: url('assets/small.png'); }
+.mediumSnowman { background-image: url('assets/medium.png'); }
+.bigSnowman { background-image: url('assets/big.png'); }
+.mediumAndBigSnowman { background-image: url('assets/mediumBig.png'); }
+.littleAndBigSnowman { background-image: url('assets/smallBig.png'); }
+.littleAndMediumSnowman { background-image: url('assets/smallMedium.png'); }
+.finalSnowman { background-image: url('assets/snowman.png'); }
+
+
